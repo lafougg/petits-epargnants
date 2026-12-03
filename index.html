@@ -98,7 +98,7 @@
     <p class="pitch">Une vie, 8 ans de décisions, une note sur 20. Sauras-tu faire mieux que le pilote automatique ?</p>
   </section>
   <div class="homegrid">
-    ${i(`jouer`,`▶️`,`Jouer`,"Choisis une vie et joue tes ${YEARS} ans.")}
+    ${i(`jouer`,`▶️`,`Jouer`,`Choisis une vie et joue tes 8 ans.`)}
     ${i(`amis`,`👥`,`Jouer avec des amis`,`Un code à partager : vous vivez tous la même vie.`)}
     ${e?i(`general`,`🏆`,`Classement`,`Vois les meilleurs joueurs et ta place.`,`boardOpen`):i(`classement`,`🏆`,`Classement`,`Vois les meilleurs joueurs et ta place.`)}
   </div>
@@ -214,12 +214,10 @@
     <p class="label">Le reste</p>
     <div>
       ${a(`a-plaisir`,`Plaisirs`,`var(--plaisir)`,`Vacances, sorties, cadeaux… pour toute l'année`,n+Tt)}
-      ${Q(`<p class="def">😊 <b>Tout de suite :</b> +1 😊 par tranche de ${f(De(e))} dépensés (+5 😊 au maximum).<br>
-        📉 <b>L'an prochain :</b> la routine fait baisser ton bonheur de −3 😊 sans aucun plaisir, −2 😊 avec moins de ${f(A(e))}, et seulement −1 😊 dès ${f(A(e))} (environ 1 mois de ton salaire).<br>
-        💳 Si ton compte ne suffit pas, tu passes à découvert : ça devient un crédit cher.</p>`,`😊 Comment marchent les plaisirs`)}
+      <p class="def plaisir-fx" id="plaisir-fx"></p>
       ${e.debt>0?a(`a-remb`,`Rembourser le crédit`,`var(--loss)`,`Reste ${f(e.debt)} à ${P(t.eco.credit).slice(1)} par an`,Math.min(n,Math.ceil(e.debt/50)*50)):``}
     </div>
-  </div>`}function Mr(){let e=i(),n=0,r=0,a={};for(let t of[`a-retrait`,`a-vente`,`a-livret`,..._.map(e=>`a-`+e.k),`a-plaisir`,`a-remb`]){let i=document.getElementById(t);if(!i)continue;let o=+i.value;t===`a-remb`&&o>e.debt&&(o=e.debt),t===`a-retrait`?(o=Math.min(o,e.livret),r+=o):t===`a-vente`?(o=Math.min(o,N(e)),r+=o):n+=o,a[t]=o;let s=document.getElementById(t+`-o`);s.innerHTML=`${f(o)}${o>0&&t!==`a-retrait`&&t!==`a-vente`?`<span class="pm">≈ ${f(o/12)}/mois</span>`:``}`}v.forEach(e=>{let t=document.getElementById(`fam-`+e.k);t&&(t.textContent=f((e.k===`secu`&&a[`a-livret`]||0)+_.filter(t=>t.fam===e.k).reduce((e,t)=>e+(a[`a-`+t.k]||0),0)))});let o=document.getElementById(`a-plaisir`),s=o?+o.value:0,c=e.cash+r,l=c-n,u=n-s>c,d=document.getElementById(`alloc-sum`),p=document.getElementById(`validate`),m=u||l<-3e3;d.className=`note`+(l<0?` bad`:``),d.innerHTML=u?`Tu ne peux pas placer plus que ce que tu as : baisse tes placements de <b class="num">${f(n-s-c)}</b>.`:l<-3e3?`Ton découvert autorisé est de ${f(Tt)} : baisse tes plaisirs de <b class="num">${f(-l-Tt)}</b>.`:l<0?`⚠️ Tu dépenses <b class="num">${f(-l)}</b> de plus que ce que tu as : tu passes à découvert, et ça devient un crédit à ${P(t.eco.credit).slice(1)} par an.`:`Reste sur le compte : <b class="num">${f(l)}</b>`,p.disabled=m;let h=document.getElementById(`reserve-box`);h&&(h.outerHTML=kr(e,Math.max(0,l)+e.livret-(a[`a-retrait`]||0)+(a[`a-livret`]||0)))}function Nr(){let e=i(),n=z(t.card),r=t.aiLog,a=r.alloc,o=t.card.type===`mission`?n.q:n.t;return`<div class="stack">
+  </div>`}function Mr(){let e=i(),n=0,r=0,a={};for(let t of[`a-retrait`,`a-vente`,`a-livret`,..._.map(e=>`a-`+e.k),`a-plaisir`,`a-remb`]){let i=document.getElementById(t);if(!i)continue;let o=+i.value;t===`a-remb`&&o>e.debt&&(o=e.debt),t===`a-retrait`?(o=Math.min(o,e.livret),r+=o):t===`a-vente`?(o=Math.min(o,N(e)),r+=o):n+=o,a[t]=o;let s=document.getElementById(t+`-o`);s.innerHTML=`${f(o)}${o>0&&t!==`a-retrait`&&t!==`a-vente`?`<span class="pm">≈ ${f(o/12)}/mois</span>`:``}`}v.forEach(e=>{let t=document.getElementById(`fam-`+e.k);t&&(t.textContent=f((e.k===`secu`&&a[`a-livret`]||0)+_.filter(t=>t.fam===e.k).reduce((e,t)=>e+(a[`a-`+t.k]||0),0)))});let o=document.getElementById(`a-plaisir`),s=o?+o.value:0,c=document.getElementById(`plaisir-fx`);if(c){let t=De(e),n=A(e),r=Math.min(5,Math.floor(s/t)),i=s<=0?3:s<n?2:1,a=s<=0?`<span class="neg">aucun plaisir : la plus forte baisse</span>`:s<n?`encore <b class="num">${f(n-s)}</b> pour ne perdre que 1`:r>=5?`c'est le maximum : au-delà, ça ne rend pas plus heureux`:`encore <b class="num">${f((r+1)*t-s)}</b> pour +${r+1} maintenant`;c.innerHTML=`😊 <b>+${r}</b> de bonheur maintenant<br>📉 <b class="${i>1?`neg`:``}">−${i}</b> l'an prochain${i===1?` ✅`:``}<br><span class="muted">${a}</span>`}let l=e.cash+r,u=l-n,d=n-s>l,p=document.getElementById(`alloc-sum`),m=document.getElementById(`validate`),h=d||u<-3e3;p.className=`note`+(u<0?` bad`:``),p.innerHTML=d?`Tu ne peux pas placer plus que ce que tu as : baisse tes placements de <b class="num">${f(n-s-l)}</b>.`:u<-3e3?`Ton découvert autorisé est de ${f(Tt)} : baisse tes plaisirs de <b class="num">${f(-u-Tt)}</b>.`:u<0?`⚠️ Tu dépenses <b class="num">${f(-u)}</b> de plus que ce que tu as : tu passes à découvert, et ça devient un crédit à ${P(t.eco.credit).slice(1)} par an.`:`Reste sur le compte : <b class="num">${f(u)}</b>`,m.disabled=h;let g=document.getElementById(`reserve-box`);g&&(g.outerHTML=kr(e,Math.max(0,u)+e.livret-(a[`a-retrait`]||0)+(a[`a-livret`]||0)))}function Nr(){let e=i(),n=z(t.card),r=t.aiLog,a=r.alloc,o=t.card.type===`mission`?n.q:n.t;return`<div class="stack">
     <h3 style="font-size:22px">${m(e.name)} a joué son mois</h3>
     <div class="panel" style="background:var(--surface-2)">${Sr(t.report)}</div>
     <div class="note"><b>${n.e} ${m(o)}</b>${r.choice?`<br>Choix : ${m(r.choice)}${t.card.type===`mission`?r.correct?` ✅`:` ❌`:``}`:``}</div>
@@ -341,7 +339,7 @@
       ${Qr(e)}
       <details class="msec"><summary>📂 Voir tout le détail (calcul des notes, pilote, courbe, projets, objectifs)</summary><div class="mbody">
         <p class="label">Le calcul de tes notes</p>${$r(t)}
-        <div class="note ${t.gap>=0?`good`:`bad`}"><b>${t.gap>=0?`💪`:`🤖`} Tu as fait ${f(Math.abs(t.gap))} de ${t.gap>=0?`mieux`:`moins`} que le pilote automatique.</b>${e.pilot&&e.pilot.out?" (Le pilote, lui, n'a pas tenu les ${YEARS} ans.)":``}
+        <div class="note ${t.gap>=0?`good`:`bad`}"><b>${t.gap>=0?`💪`:`🤖`} Tu as fait ${f(Math.abs(t.gap))} de ${t.gap>=0?`mieux`:`moins`} que le pilote automatique.</b>${e.pilot&&e.pilot.out?` (Le pilote, lui, n'a pas tenu les 8 ans.)`:``}
           ${r.length?`<ul class="objs" style="margin-top:8px">${r.map(e=>`<li>${e.good?`✅`:`❌`} ${m(e.t)}</li>`).join(``)}</ul>`:``}</div>
         <div class="learn"><p class="label">Ce que tu as appris</p>${Yr(e,t).map(e=>`<p>${e}</p>`).join(``)}</div>
         <p class="label">Ton patrimoine année par année</p>${qr(e)}
