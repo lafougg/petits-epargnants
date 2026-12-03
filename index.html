@@ -244,7 +244,6 @@
       <div style="text-align:left"><p><b>Tes 4 objectifs de vie</b> <span class="muted">(les 4 = 20/20 sur la ligne Objectifs, chaque objectif manqué : −2 points)</span></p>${Ie(e,!1)}</div>
     </div>
     ${t.ami?`<div class="note good">👥 <b>Partie entre amis</b> · partage ce code : <b class="num" style="font-size:20px;letter-spacing:.12em">${m(t.ami.code)}</b><br>Tes amis l'entrent sur leur téléphone (Multijoueur → Rejoindre) et jouent exactement la même vie. Le code reste aussi affiché en haut de l'écran.</div>`:``}
-    ${Ir(e)}
     <p class="note">👀 Pas besoin de tout retenir : tes projets et tes objectifs de vie restent visibles pendant toute la partie. Ouvre le bouton <b>☰ Menu</b> en haut à droite de l'écran, rubrique <b>🪪 Mon profil</b> (ou clique sur <b>🎯 Objectifs</b>, en haut de l'écran de jeu).</p>
     <label class="confirm" for="profile-ok"><input type="checkbox" id="profile-ok"> J'ai bien pris connaissance de mon profil et de mes 4 objectifs de vie</label>
     <div><button class="btn" id="profile-go" data-act="seenProfile" disabled>C'est parti pour 8 ans</button></div></div>`}function Ir(e){let t=Mt(e),n=Math.round(I(C(e))*8/10/100)*100;return`<div class="note"><b>🤖 Ton adversaire : le pilote automatique</b><br>Il vit exactement ta vie : même salaire, mêmes imprévus, <b>mêmes projets</b> (il les paie aussi, avec son livret ou en vendant sa bourse). Chaque année, il fait la même chose sans réfléchir :
@@ -275,7 +274,7 @@
       <div class="row"><span>Revenu</span><span class="num">${le(n)}</span></div>
       <div class="row"><span>Charges fixes</span><span class="num">${ue(j(e))}</span></div>
       <div class="row"><span>🎯 Objectifs de vie</span><span class="num">${Fe(e)}/4 atteints pour l'instant</span></div>
-      </div>${Dr(e)}${Ie(e,!0)}${Ir(e)}<div>
+      </div>${Dr(e)}${Ie(e,!0)}<div>
     </div>`}function Ur(){if(t.screen!==`game`||!t.market)return`<p class="muted">Le marché est tiré au début de chaque année, le même pour tous les joueurs.</p>`;let e=b[t.market.roll],n=t.market.news?x[t.market.news]:null;return`<p><b>${e.e} ${e.n}</b>${n?` · ${n.e} ${n.t}`:``}${t.eco.choc?` · ⛽ choc des prix (encore ${t.eco.choc} an(s))`:``}</p>
     <div class="ledger">
       ${_.map(t=>{let n=M(e,t.k);return`<div class="row"><span>${t.e} ${t.nom}</span><span class="num ${n>0?`pos`:n<0?`neg`:``}">${P(n)}</span></div>`}).join(``)}
@@ -334,6 +333,7 @@
       ${o(e,t,n)}
       <p style="font-size:16px"><b>${ei(t.total)}</b></p>
       <p class="label">Tes 5 grands axes</p>${$r(t,!0)}
+      <details class="msec"><summary>🤖 C'est quoi, le pilote automatique ?</summary><div class="mbody">${Ir(e)}</div></details>
       <div class="recap">
         <div class="rc good"><p class="label">✅ Ce que tu as fait de bien</p>${i.good.length?`<ul>${i.good.map(e=>`<li>${e}</li>`).join(``)}</ul>`:`<p style="font-size:14px">Pas encore de point fort marquant : rejoue pour en gagner !</p>`}</div>
         <div class="rc bad"><p class="label">❌ Ce que tu as fait de moins bien</p>${i.bad.length?`<ul>${i.bad.map(e=>`<li>${e}</li>`).join(``)}</ul>`:`<p style="font-size:14px">Rien à signaler : bravo !</p>`}</div>
